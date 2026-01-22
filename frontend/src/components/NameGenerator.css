@@ -1,0 +1,347 @@
+:root {
+  --bg-cream: #f9f7f2;
+  --card-white: #ffffff;
+  --text-dark: #ff8042;
+  --text-light: #fcbc9a;
+  --accent-beige: #e6ddc4;
+  --accent-dark: #d4c4a8;
+  --button-hover: #ff9864;
+}
+
+.generator-container {
+  background-color: var(--bg-cream);
+  min-height: calc(100vh - 62px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: var(--text-dark);
+  padding: 48px 16px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.header h1 {
+  font-size: 2.5rem;
+  font-weight: 300;
+  letter-spacing: 1px;
+  color: var(--text-dark);
+}
+
+.controls {
+  background: var(--card-white);
+  padding: 2rem;
+  border-radius: 24px;
+  box-shadow: 0 4px 20px rgba(74, 64, 54, 0.05);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  max-width: 400px;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .generator-container {
+    padding: 0px;
+  }
+
+  .controls {
+    max-width: 400px;
+    min-width: 400px;
+  }
+  .results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 768px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+  }
+}
+
+.name-input-group {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 0.5rem;
+  animation: fadeIn 0.4s ease-out;
+}
+
+.name-input-group label {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-light);
+}
+
+.name-input-group select,
+.name-input-group input {
+  padding: 0.8rem;
+  border: 1px solid var(--accent-beige);
+  border-radius: 8px;
+  font-size: 1rem;
+  color: var(--text-dark);
+  background-color: var(--bg-cream);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.name-input-group select:focus,
+.name-input-group input:focus {
+  border-color: var(--accent-dark);
+}
+
+.generate-btn {
+  background-color: var(--text-dark);
+  color: var(--bg-cream);
+  padding: 1rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  margin-top: 1rem;
+}
+
+.generate-btn:hover {
+  background-color: var(--button-hover);
+}
+
+.name-card {
+  background: var(--card-white);
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(74, 64, 54, 0.08);
+  transition: transform 0.2s;
+  border: 1px solid var(--bg-cream);
+  color: #333;
+}
+
+.name-card:hover {
+  transform: translateY(-5px);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.name-card h2 {
+  margin: 0;
+  font-size: 2rem;
+  color: #2c3e50;
+}
+
+.name-meta {
+  font-size: 0.9rem;
+  color: #7f8c8d;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 1.5rem;
+}
+
+.name-meaning {
+  font-style: italic;
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+
+.name-explanation {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #4a4a4a;
+}
+
+.save-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--accent-dark);
+  transition:
+    transform 0.2s,
+    color 0.2s;
+  padding: 0;
+}
+
+.save-btn:hover {
+  color: #e57373; /* Soft red for hover */
+  transform: scale(1.1);
+}
+
+.save-btn.saved {
+  color: #e57373;
+}
+
+.save-btn:active {
+  animation: heartPulse 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes heartPulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.4);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.start-over-btn {
+  background-color: transparent;
+  border: 1px solid var(--text-dark);
+  color: var(--text-dark);
+  padding: 0.8rem 1.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  margin: 0 auto 2rem auto;
+  display: block;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.2s;
+}
+
+.start-over-btn:hover {
+  background-color: var(--text-dark);
+  color: var(--card-white);
+}
+
+/* Progress Bar */
+.wizard-progress-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background-color: var(--accent-beige);
+  z-index: 1000;
+}
+
+.wizard-progress-bar {
+  height: 100%;
+  background-color: var(--text-dark);
+  transition: width 0.3s ease-in-out;
+}
+
+/* Navigation Buttons */
+.button-group {
+  display: flex;
+  gap: 1rem;
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.button-group .generate-btn {
+  margin: 0;
+  flex: 1;
+}
+
+.nav-btn {
+  flex: 1;
+  padding: 1rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.nav-btn.primary {
+  background-color: var(--text-dark);
+  color: var(--bg-cream);
+  border: none;
+}
+
+.nav-btn.secondary {
+  background-color: transparent;
+  border: 1px solid var(--text-dark);
+  color: var(--text-dark);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.btn.btn-brand {
+  background-color: var(--text-dark);
+  color: var(--bg-cream);
+  border: none;
+  padding: 0.8rem;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.btn.btn-brand:hover,
+.btn.btn-brand:focus,
+.btn.btn-brand:active,
+.nav-btn.primary:hover,
+.nav-btn.primary:focus,
+.nav-btn.primary:active {
+  background-color: var(--button-hover);
+  color: var(--bg-cream);
+}
+
+.nav-btn.secondary:hover,
+.nav-btn.secondary:focus,
+.nav-btn.secondary:active {
+  background-color: var(--text-dark);
+  color: white;
+}
+
+.navbar-brand span {
+  color: var(--text-dark);
+  font-weight: bold;
+  font-size: 1rem;
+  text-transform: uppercase;
+}

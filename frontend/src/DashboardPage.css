@@ -1,0 +1,41 @@
+.collection-title {
+  color: #8C857B;
+}
+
+.name-card {
+  border: 2px solid #E6DDC4;
+  border-radius: 20px;
+  background-color: #fff;
+  transition: transform 0.2s ease-in-out;
+}
+
+.name-card:hover {
+  transform: translateY(-5px);
+}
+
+.gender-label {
+  font-size: 1.5rem;
+  color: #8C857B;
+  font-weight: 500;
+}
+
+.name-title {
+  color: #ff8042;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.origin-text {
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+}
+
+.meaning-text {
+  font-size: 0.95rem;
+}
+
+.remove-btn {
+  color: #d4c4a8 !important;
+  font-weight: 600;
+  padding: 0;
+}
